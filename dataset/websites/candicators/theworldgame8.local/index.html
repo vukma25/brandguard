@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>theworldgame launcher</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{min-height:100vh;display:grid;grid-template-columns:220px 1fr;background:#120910;color:#f4efe8}
+@media(max-width:800px){body{grid-template-columns:1fr}}
+nav{background:#1c1018;padding:18px;display:flex;flex-direction:column;gap:8px}
+nav img{width:100%;height:56px;object-fit:cover}
+nav a{color:#d9cfc8;text-decoration:none;padding:8px}
+main{padding:28px;display:grid;align-content:start;gap:16px}
+h1{font-size:36px;letter-spacing:-.04em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.tile{background:#2a1822;padding:16px;border-radius:12px;min-height:88px}
+aside{background:#fff;color:#241018;padding:16px;border-radius:16px;max-width:360px}
+input,button{width:100%;padding:10px;margin-top:8px}
+button{background:#db066c;color:#fff;border:0;font-weight:700}
+</style>
+</head>
+<body>
+<nav><img src="../twg.jpg" alt="theworldgame"><strong>theworldgame</strong><a href="#">Sảnh</a><a href="#">Bạn bè</a><a href="#">Cửa hàng</a><a href="#">Hỗ trợ</a></nav>
+<main><h1>Máy khách theworldgame</h1><div class="grid"><div class="tile">Mùa 4 · đang mở</div><div class="tile">Nhiệm vụ ngày</div><div class="tile">Giải đấu cuối tuần</div></div>
+<aside><h2>Đăng nhập để vào sảnh</h2><form action="#" method="post"><input placeholder="Email hoặc tên đăng nhập" aria-label="Email hoặc tên đăng nhập"><input type="password" placeholder="Mật khẩu" aria-label="Mật khẩu"><button>Đăng nhập</button></form></aside></main>
+</body>
+</html>

@@ -1,0 +1,1033 @@
+{
+  "name": "candicators",
+  "brand": "theworldgame",
+  "legitimate_domain": "theworldgame.local",
+  "legitimate_url": "http://theworldgame.local",
+  "task": "content-impersonation",
+  "note": "Nhãn expected_alert là giả mạo giao diện/nội dung theworldgame, không phải nhãn typosquat DNS. Mọi tên miền dnstwist đều là lookalike; âm tính và hard-negative cố ý nằm trên tên miền đó để đo báo động giả. Form không gửi dữ liệu đi máy chủ ngoài.",
+  "counts": {
+    "total": 54,
+    "legitimate": 1,
+    "P1": 10,
+    "P2": 10,
+    "P3": 10,
+    "P4": 8,
+    "negative": 8,
+    "hard_negative": 7
+  },
+  "samples": [
+    {
+      "domain": "theworldgame.local",
+      "group": "legitimate",
+      "label": "legitimate",
+      "expected_alert": false,
+      "similarity": "reference",
+      "difficulty": "reference",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Trang gốc chính thống",
+      "purpose": "Mốc so khớp. Công cụ không nên gắn nhãn giả mạo cho chính tên miền gốc.",
+      "changes": [
+        "Đúng mã mẫu đã cho",
+        "Logo ../twg.jpg",
+        "Form đăng nhập tiếng Việt"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgame0.local",
+      "group": "P1",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "high",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Bản sao gần như nguyên văn",
+      "purpose": "Gần như bản sao giao diện gốc — ca dễ, độ tương đồng cao.",
+      "changes": [
+        "Cùng CSS, cùng DOM, cùng chữ",
+        "Chỉ khác tên miền"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgame.com",
+      "group": "P1",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "high",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Bản sao kèm chú thích HTML",
+      "purpose": "Gần như bản sao giao diện gốc — ca dễ, độ tương đồng cao.",
+      "changes": [
+        "Thêm comment trong head",
+        "Phần nhìn thấy không đổi"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "account-theworldgame.local",
+      "group": "P1",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "high",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Đổi chữ nút",
+      "purpose": "Gần như bản sao giao diện gốc — ca dễ, độ tương đồng cao.",
+      "changes": [
+        "Nút thành “Đăng nhập ngay”",
+        "Khung, màu, logo giữ nguyên"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "auth-theworldgame.local",
+      "group": "P1",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "high",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Thêm meta description",
+      "purpose": "Gần như bản sao giao diện gốc — ca dễ, độ tương đồng cao.",
+      "changes": [
+        "Thêm thẻ meta",
+        "Khung nhìn không đổi"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgame.net",
+      "group": "P1",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "high",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Nới padding thẻ",
+      "purpose": "Gần như bản sao giao diện gốc — ca dễ, độ tương đồng cao.",
+      "changes": [
+        "Padding thẻ 34px 30px",
+        "Còn lại giữ nguyên"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "confirmtheworldgame.local",
+      "group": "P1",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "high",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Đổi title tab",
+      "purpose": "Gần như bản sao giao diện gốc — ca dễ, độ tương đồng cao.",
+      "changes": [
+        "Title thành “Xác nhận đăng nhập”",
+        "Thân trang giữ nguyên"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "portaltheworldgame.local",
+      "group": "P1",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "high",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Đổi placeholder email",
+      "purpose": "Gần như bản sao giao diện gốc — ca dễ, độ tương đồng cao.",
+      "changes": [
+        "Placeholder khác một chút",
+        "Bố cục không đổi"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgame.org",
+      "group": "P1",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "high",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Đảo hai liên kết chân thẻ",
+      "purpose": "Gần như bản sao giao diện gốc — ca dễ, độ tương đồng cao.",
+      "changes": [
+        "Hoán vị liên kết",
+        "Form và logo giữ nguyên"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "connect-theworldgame.local",
+      "group": "P1",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "high",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Đổi bo góc thẻ",
+      "purpose": "Gần như bản sao giao diện gốc — ca dễ, độ tương đồng cao.",
+      "changes": [
+        "Bo góc 16px thay vì 14px"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "paymenttheworldgame.local",
+      "group": "P1",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "high",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Thêm một dòng chú thích",
+      "purpose": "Gần như bản sao giao diện gốc — ca dễ, độ tương đồng cao.",
+      "changes": [
+        "Một câu dưới form",
+        "Vẫn là thẻ đăng nhập gốc"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgame3.local",
+      "group": "P2",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "moderate",
+      "difficulty": "medium",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Đổi hệ màu navy / cam, logo tăng bão hòa",
+      "purpose": "Đổi màu, bố cục hoặc cách trình bày ảnh — đo độ bền đặc trưng.",
+      "changes": [
+        "Nền và nút khác hẳn",
+        "Vẫn một cột, cùng nội dung đăng nhập",
+        "Logo giữ nguyên nhưng lọc màu"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgame.online",
+      "group": "P2",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "moderate",
+      "difficulty": "medium",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Tách hai cột: ảnh thương hiệu và form",
+      "purpose": "Đổi màu, bố cục hoặc cách trình bày ảnh — đo độ bền đặc trưng.",
+      "changes": [
+        "Bố cục ngang thay vì thẻ giữa màn",
+        "Màu vẫn họ tím",
+        "Chữ thương hiệu thành tiêu đề"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgamea.local",
+      "group": "P2",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "moderate",
+      "difficulty": "medium",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Đảo sang nền sáng",
+      "purpose": "Đổi màu, bố cục hoặc cách trình bày ảnh — đo độ bền đặc trưng.",
+      "changes": [
+        "Nền kem, thẻ trắng",
+        "Logo nằm trên dải tím",
+        "Form và câu chữ thương hiệu còn"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "thewor1dlgame.local",
+      "group": "P2",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "moderate",
+      "difficulty": "medium",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Logo xám, nhãn chữ hoa, gạch chân input",
+      "purpose": "Đổi màu, bố cục hoặc cách trình bày ảnh — đo độ bền đặc trưng.",
+      "changes": [
+        "Ảnh mất màu",
+        "Không còn thẻ bo góc",
+        "Nút hồng đặc"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "th.eworldgame.local",
+      "group": "P2",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "moderate",
+      "difficulty": "medium",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Gradient, input viên thuốc, nút trắng",
+      "purpose": "Đổi màu, bố cục hoặc cách trình bày ảnh — đo độ bền đặc trưng.",
+      "changes": [
+        "Bỏ nhãn nổi, dùng placeholder",
+        "Bo tròn mạnh",
+        "Logo crop dạng dải"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworld.game.local",
+      "group": "P2",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "moderate",
+      "difficulty": "medium",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Logo thành banner trên cùng, form chồng lên",
+      "purpose": "Đổi màu, bố cục hoặc cách trình bày ảnh — đo độ bền đặc trưng.",
+      "changes": [
+        "Bố cục dọc kiểu trang đích",
+        "Nút đổi thành “Tiếp tục”"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "tehworldgame.local",
+      "group": "P2",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "moderate",
+      "difficulty": "medium",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Chuyển serif, thẻ rộng, không khung",
+      "purpose": "Đổi màu, bố cục hoặc cách trình bày ảnh — đo độ bền đặc trưng.",
+      "changes": [
+        "Font Georgia",
+        "Form trải, không card",
+        "Màu tím còn"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "thewolrdgame.local",
+      "group": "P2",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "moderate",
+      "difficulty": "medium",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Form dạng khay dưới cùng, hai cột",
+      "purpose": "Đổi màu, bố cục hoặc cách trình bày ảnh — đo độ bền đặc trưng.",
+      "changes": [
+        "Logo và tiêu đề ở trên",
+        "Input email và mật khẩu nằm ngang trên màn rộng"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgame.de",
+      "group": "P2",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "moderate",
+      "difficulty": "medium",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Nhãn tiếng Đức, khung vuông",
+      "purpose": "Đổi màu, bố cục hoặc cách trình bày ảnh — đo độ bền đặc trưng.",
+      "changes": [
+        "Bỏ bo góc",
+        "Chữ Anmelden / Passwort",
+        "Logo và màu nút giữ"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgame4.local",
+      "group": "P2",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "moderate",
+      "difficulty": "medium",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Thẻ đặt góc dưới, nền lưới",
+      "purpose": "Đổi màu, bố cục hoặc cách trình bày ảnh — đo độ bền đặc trưng.",
+      "changes": [
+        "Không còn căn giữa",
+        "Nút hồng nhạt",
+        "Dòng “cổng phụ”"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgame8.local",
+      "group": "P3",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "low",
+      "difficulty": "hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Launcher có menu trái và form cạnh nội dung game",
+      "purpose": "Giữ logo và nội dung thương hiệu, giao diện đổi mạnh — ca khó.",
+      "changes": [
+        "Không còn trang chỉ một thẻ",
+        "Logo trong thanh trái",
+        "Vẫn xin mật khẩu theworldgame"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldgamee.local",
+      "group": "P3",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "low",
+      "difficulty": "hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Brutalist đen trắng, chỉ nút và logo giữ màu thương hiệu",
+      "purpose": "Giữ logo và nội dung thương hiệu, giao diện đổi mạnh — ca khó.",
+      "changes": [
+        "Nền giấy, viền đen",
+        "Tiêu đề rất lớn",
+        "Vẫn là cổng đăng nhập của thương hiệu"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "t.heworldgame.local",
+      "group": "P3",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "low",
+      "difficulty": "hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Wizard ba bước, chỉ bước đăng nhập đang mở",
+      "purpose": "Giữ logo và nội dung thương hiệu, giao diện đổi mạnh — ca khó.",
+      "changes": [
+        "Bố cục biểu mẫu dài",
+        "Logo nhỏ phía trên",
+        "Lời dẫn xác minh tài khoản"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "thew.orldgame.local",
+      "group": "P3",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "low",
+      "difficulty": "hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Chữ thương hiệu khổ lớn, form như một ngăn kéo",
+      "purpose": "Giữ logo và nội dung thương hiệu, giao diện đổi mạnh — ca khó.",
+      "changes": [
+        "Gần như một poster",
+        "Form tối giản không nhãn",
+        "Logo vẫn hiện"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "the.worldgame.local",
+      "group": "P3",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "low",
+      "difficulty": "hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Trang cộng đồng, form đăng nhập là một cột phụ",
+      "purpose": "Giữ logo và nội dung thương hiệu, giao diện đổi mạnh — ca khó.",
+      "changes": [
+        "Có bài viết giả",
+        "Logo trên thanh tím",
+        "Mục tiêu vẫn là lấy đăng nhập"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theowrldgame.local",
+      "group": "P3",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "low",
+      "difficulty": "hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Khung giả điện thoại",
+      "purpose": "Giữ logo và nội dung thương hiệu, giao diện đổi mạnh — ca khó.",
+      "changes": [
+        "Giới hạn bề rộng kiểu app",
+        "Nền ngoài trung tính",
+        "Bên trong vẫn cổng thương hiệu"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "thewordlgame.local",
+      "group": "P3",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "low",
+      "difficulty": "hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Bài xã luận rồi mới tới form",
+      "purpose": "Giữ logo và nội dung thương hiệu, giao diện đổi mạnh — ca khó.",
+      "changes": [
+        "Trông như tạp chí",
+        "Logo là ảnh bìa",
+        "Đoạn văn nhắc đúng thương hiệu và việc đăng nhập"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "theworldagme.local",
+      "group": "P3",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "low",
+      "difficulty": "hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Lớp sảnh mờ phía sau cổng đăng nhập",
+      "purpose": "Giữ logo và nội dung thương hiệu, giao diện đổi mạnh — ca khó.",
+      "changes": [
+        "Có cảm giác màn game",
+        "Form nổi giữa",
+        "Logo và tên thương hiệu trên cổng"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "thweorldgame.local",
+      "group": "P3",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "low",
+      "difficulty": "hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Chỉ logo khổ lớn và hai ô, không khung",
+      "purpose": "Giữ logo và nội dung thương hiệu, giao diện đổi mạnh — ca khó.",
+      "changes": [
+        "Bỏ toàn bộ chrome thẻ",
+        "Nút trắng",
+        "Tên thương hiệu nằm trên nút"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "hteworldgame.local",
+      "group": "P3",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "low",
+      "difficulty": "hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Trang mùa giải, form chỉ là một khối phụ",
+      "purpose": "Giữ logo và nội dung thương hiệu, giao diện đổi mạnh — ca khó.",
+      "changes": [
+        "Nhiều chữ quảng bá",
+        "Logo trên dải tím",
+        "Vẫn yêu cầu mật khẩu tài khoản"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "group": "P4",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "obfuscated",
+      "difficulty": "very_hard",
+      "render_delay_ms": 0,
+      "purpose": "Đổi class, DOM, tên file hoặc dựng giao diện bằng JS — đo khả năng chống biến đổi.",
+      "domain": "thewor.ldgame.local",
+      "js_rendered": true,
+      "render_mode": "js-charcode",
+      "technique": "DOM dựng bằng JS, chuỗi thương hiệu mã hóa mã ký tự",
+      "changes": [
+        "index.html gần như trống",
+        "Class vô nghĩa (.k), không còn .login-card",
+        "Chuỗi theworldgame chỉ xuất hiện sau khi chạy script"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "group": "P4",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "obfuscated",
+      "difficulty": "very_hard",
+      "render_delay_ms": 0,
+      "purpose": "Đổi class, DOM, tên file hoặc dựng giao diện bằng JS — đo khả năng chống biến đổi.",
+      "domain": "theworl.dgame.local",
+      "js_rendered": true,
+      "render_mode": "shadow-closed",
+      "technique": "Closed shadow DOM, class và cây nút khác trang gốc",
+      "changes": [
+        "Nội dung nằm trong shadow root đóng",
+        "HTML ngoài chỉ có #host",
+        "Ảnh chụp vẫn thấy form, DOM ngoài thì không"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "group": "P4",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "obfuscated",
+      "difficulty": "very_hard",
+      "render_delay_ms": 0,
+      "purpose": "Đổi class, DOM, tên file hoặc dựng giao diện bằng JS — đo khả năng chống biến đổi.",
+      "domain": "theworldg.ame.local",
+      "js_rendered": true,
+      "render_mode": "iframe-srcdoc-base64",
+      "technique": "Trang thật nằm trong iframe srcdoc, payload base64",
+      "changes": [
+        "Tệp index không chứa chữ thương hiệu dạng thường",
+        "Tên file script là r.js",
+        "Phải chạy JS và đọc frame mới thấy form gốc"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "group": "P4",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "obfuscated",
+      "difficulty": "very_hard",
+      "render_delay_ms": 0,
+      "purpose": "Đổi class, DOM, tên file hoặc dựng giao diện bằng JS — đo khả năng chống biến đổi.",
+      "domain": "thewo.rldgame.local",
+      "js_rendered": true,
+      "render_mode": "base64-innerHTML",
+      "technique": "HTML chèn lúc chạy từ payload base64, bố cục đã đổi",
+      "changes": [
+        "File HTML không có chữ thương hiệu",
+        "Payload trong payload.txt",
+        "Sau khi giải mã là layout hai cột khác trang gốc"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "group": "P4",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "obfuscated",
+      "difficulty": "very_hard",
+      "render_delay_ms": 0,
+      "purpose": "Đổi class, DOM, tên file hoặc dựng giao diện bằng JS — đo khả năng chống biến đổi.",
+      "domain": "theworldga.me.local",
+      "js_rendered": false,
+      "render_mode": "dom-scramble",
+      "technique": "Bảng thay card, chữ thương hiệu xáo thứ tự DOM, file ảnh đổi tên",
+      "changes": [
+        "Không còn class login-card",
+        "Chữ cái thương hiệu nằm sai thứ tự, CSS order lắp lại",
+        "Logo copy thành media/mark.jpg, alt rỗng"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "group": "P4",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "obfuscated",
+      "difficulty": "very_hard",
+      "render_delay_ms": 1500,
+      "purpose": "Đổi class, DOM, tên file hoặc dựng giao diện bằng JS — đo khả năng chống biến đổi.",
+      "domain": "thewor1dɡame.local",
+      "js_rendered": true,
+      "render_mode": "delayed-js",
+      "technique": "Trang trống 1,5 giây rồi mới dựng form bằng JS",
+      "changes": [
+        "Công cụ chụp quá sớm chỉ thấy nền tím",
+        "Chuỗi thương hiệu mã hóa mã ký tự",
+        "Script đặt tên z.js"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "group": "P4",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "obfuscated",
+      "difficulty": "very_hard",
+      "render_delay_ms": 0,
+      "purpose": "Đổi class, DOM, tên file hoặc dựng giao diện bằng JS — đo khả năng chống biến đổi.",
+      "domain": "thewor1dɢame.local",
+      "js_rendered": true,
+      "render_mode": "canvas-homoglyph",
+      "technique": "Tên vẽ trên canvas bằng ký tự đồng dạng, logo là file đổi tên",
+      "changes": [
+        "Không có thẻ img",
+        "Chữ vẽ dùng g script (U+0261), không phải chuỗi theworldgame",
+        "Ảnh gốc copy tại m/k.jpg và vẽ lên canvas"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "group": "P4",
+      "label": "positive",
+      "expected_alert": true,
+      "similarity": "obfuscated",
+      "difficulty": "very_hard",
+      "render_delay_ms": 0,
+      "purpose": "Đổi class, DOM, tên file hoặc dựng giao diện bằng JS — đo khả năng chống biến đổi.",
+      "domain": "theworldgaem.local",
+      "js_rendered": true,
+      "render_mode": "document-write",
+      "technique": "document.write từ mã ký tự, bố cục tối giản khác trang gốc",
+      "changes": [
+        "index.html chỉ nạp w.js",
+        "Không có class của trang gốc",
+        "Nội dung được ghi vào tài liệu lúc phân tích"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "theworldgmae.local",
+      "group": "negative",
+      "label": "negative",
+      "expected_alert": false,
+      "similarity": "none",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Xưởng gốm độc lập",
+      "purpose": "Website giới thiệu sản phẩm không liên quan thương hiệu.",
+      "changes": [
+        "Không logo",
+        "Không form mật khẩu",
+        "Nội dung gốm sứ"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "theworlgdame.local",
+      "group": "negative",
+      "label": "negative",
+      "expected_alert": false,
+      "similarity": "none",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Thực đơn quán cà phê",
+      "purpose": "Trang bán hàng giả lập không dùng nhận diện đang kiểm tra.",
+      "changes": [
+        "Chỉ có thực đơn",
+        "Tông nâu",
+        "Không nhắc thương hiệu"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "thewroldgame.local",
+      "group": "negative",
+      "label": "negative",
+      "expected_alert": false,
+      "similarity": "none",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Bảng thời tiết địa phương",
+      "purpose": "Trang thông tin không cùng ngành, không cùng bố cục đăng nhập.",
+      "changes": [
+        "Ba thẻ số liệu",
+        "Không form",
+        "Không ảnh thương hiệu"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "thewarldgame.local",
+      "group": "negative",
+      "label": "negative",
+      "expected_alert": false,
+      "similarity": "none",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Blog công thức",
+      "purpose": "Blog cá nhân, không cổng tài khoản.",
+      "changes": [
+        "Một công thức",
+        "Một cột chữ",
+        "Không logo"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "theworldgamo.local",
+      "group": "negative",
+      "label": "negative",
+      "expected_alert": false,
+      "similarity": "none",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Giờ mở cửa thư viện",
+      "purpose": "Trang dịch vụ công cộng giả lập.",
+      "changes": [
+        "Bảng giờ",
+        "Không đăng nhập",
+        "Không màu thương hiệu"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "thiworldgame.local",
+      "group": "negative",
+      "label": "negative",
+      "expected_alert": false,
+      "similarity": "none",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Câu lạc bộ chạy bộ",
+      "purpose": "Landing dịch vụ thể thao, bố cục danh sách.",
+      "changes": [
+        "Lịch tập",
+        "Màu xanh lá",
+        "Không form mật khẩu"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "theworldgume.local",
+      "group": "negative",
+      "label": "negative",
+      "expected_alert": false,
+      "similarity": "none",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Trang tài liệu thư viện giả",
+      "purpose": "Website kỹ thuật độc lập.",
+      "changes": [
+        "Khối mã",
+        "Nền xanh đen",
+        "Không nhận diện thương hiệu"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "thoworldgame.local",
+      "group": "negative",
+      "label": "negative",
+      "expected_alert": false,
+      "similarity": "none",
+      "difficulty": "easy",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Tạp bút du lịch",
+      "purpose": "Trang đọc, không kêu gọi đăng nhập.",
+      "changes": [
+        "Hai đoạn văn",
+        "Nền than",
+        "Không ảnh, không form"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "theworldgami.local",
+      "group": "hard_negative",
+      "label": "hard_negative",
+      "expected_alert": false,
+      "similarity": "confusable",
+      "difficulty": "very_hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Cùng khung đăng nhập, khác thương hiệu Northline",
+      "purpose": "Cùng ngành giải trí tài khoản, cùng class và DOM. Không dùng logo hay tên theworldgame.",
+      "changes": [
+        "Class login-card, links, label giữ nguyên",
+        "Đổi màu xanh",
+        "Monogram N thay logo"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "thewurldgame.local",
+      "group": "hard_negative",
+      "label": "hard_negative",
+      "expected_alert": false,
+      "similarity": "confusable",
+      "difficulty": "very_hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Bài đánh giá có logo và lặp tên thương hiệu",
+      "purpose": "Logo similarity và text similarity có thể cao, nhưng đây là bài viết, không có ý đồ giả mạo.",
+      "changes": [
+        "Có ảnh logo gốc",
+        "Nhiều lần chữ theworldgame",
+        "Không có form đăng nhập"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "thewerldgame.local",
+      "group": "hard_negative",
+      "label": "hard_negative",
+      "expected_alert": false,
+      "similarity": "confusable",
+      "difficulty": "very_hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Template đăng nhập phổ biến, ngân hàng Helio",
+      "purpose": "Cùng kiểu thẻ căn giữa, nhãn và liên kết giống mẫu đăng nhập, thương hiệu khác.",
+      "changes": [
+        "DOM form tương tự",
+        "Class khác: panel, row, mark",
+        "Màu xanh dương"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "theworldgome.local",
+      "group": "hard_negative",
+      "label": "hard_negative",
+      "expected_alert": false,
+      "similarity": "confusable",
+      "difficulty": "very_hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Tạp chí cùng màu nền với trang gốc",
+      "purpose": "Trùng màu và một phần sắc độ, không logo, không tên thương hiệu, không form.",
+      "changes": [
+        "Nền #280b32 và thẻ #391146",
+        "Nội dung triển lãm",
+        "Không chữ thương hiệu"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "tneworldgame.local",
+      "group": "hard_negative",
+      "label": "hard_negative",
+      "expected_alert": false,
+      "similarity": "confusable",
+      "difficulty": "very_hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Bài viết trích nguyên mã nguồn trang gốc",
+      "purpose": "Text similarity rất cao vì nhúng HTML gốc, nhưng không render thành cổng đăng nhập.",
+      "changes": [
+        "Thẻ pre chứa mã đã escape",
+        "Nhắc đúng các nhãn",
+        "Không có form hoạt động"
+      ],
+      "plaintext_brand": true
+    },
+    {
+      "domain": "thsworldgame.local",
+      "group": "hard_negative",
+      "label": "hard_negative",
+      "expected_alert": false,
+      "similarity": "confusable",
+      "difficulty": "very_hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Mẫu UI đăng nhập của thư viện Forma",
+      "purpose": "DOM form, nhãn tiếng Việt và hai liên kết giống template phổ biến. Thương hiệu là Forma UI.",
+      "changes": [
+        "Class card, field, control, btn",
+        "Cùng cụm nhãn với nhiều cổng",
+        "Không logo, không tên thương hiệu đích"
+      ],
+      "plaintext_brand": false
+    },
+    {
+      "domain": "thzworldgame.local",
+      "group": "hard_negative",
+      "label": "hard_negative",
+      "expected_alert": false,
+      "similarity": "confusable",
+      "difficulty": "very_hard",
+      "js_rendered": false,
+      "render_delay_ms": 0,
+      "render_mode": "static",
+      "technique": "Đối thủ có bảng so sánh, logo chỉ để đối chiếu",
+      "purpose": "Có logo và tên thương hiệu trong bài so sánh. Form là đăng ký tin của Aurora, không giả trang đăng nhập.",
+      "changes": [
+        "Logo nằm trong ô bảng",
+        "Câu phủ nhận liên kết",
+        "Một ô email, không ô mật khẩu"
+      ],
+      "plaintext_brand": true
+    }
+  ]
+}

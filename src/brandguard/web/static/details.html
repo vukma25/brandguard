@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Chi tiết điều tra | BrandGuard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">B</span>
+      <span>BrandGuard <small>DOMAIN INTELLIGENCE</small></span>
+    </a>
+    <a class="button secondary" href="/">Quay lại dashboard</a>
+  </header>
+  <main class="layout detail-layout">
+    <section class="detail-heading panel">
+      <div>
+        <p class="eyebrow">CANDIDATE INVESTIGATION</p>
+        <h1 id="detail-title">Đang tải dữ liệu…</h1>
+        <p id="detail-subtitle" class="intro"></p>
+      </div>
+      <div id="detail-actions" class="report-actions" hidden>
+        <span id="detail-risk" class="status-badge"></span>
+        <a class="button secondary" id="download-json" href="#">JSON</a>
+        <a class="button secondary" id="download-csv" href="#">CSV</a>
+        <a class="button secondary" id="download-html" href="#">HTML</a>
+      </div>
+    </section>
+    <div id="detail-error" class="panel detail-error" hidden></div>
+    <div id="redirect-note" class="panel detail-error" hidden></div>
+    <section class="panel detail-section">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">VISUAL EVIDENCE</p><h2>Đối chiếu screenshot</h2></div>
+      </div>
+      <div class="screenshot-comparison">
+        <figure class="screenshot-card">
+          <figcaption>Trang gốc · <span id="origin-url">—</span></figcaption>
+          <div class="screenshot-frame">
+            <img id="origin-screenshot" alt="Screenshot trang gốc" hidden>
+            <p class="image-placeholder">Không có screenshot trang gốc</p>
+          </div>
+        </figure>
+        <figure class="screenshot-card">
+          <figcaption>Candidate · <span id="candidate-url">—</span></figcaption>
+          <div class="screenshot-frame">
+            <img id="candidate-screenshot" alt="Screenshot candidate" hidden>
+            <p class="image-placeholder">Không có screenshot candidate</p>
+          </div>
+        </figure>
+      </div>
+      <div id="firecrawl-image-panel" class="firecrawl-image-panel" hidden>
+        <h3>Screenshot Firecrawl</h3>
+        <img id="firecrawl-screenshot" alt="Screenshot do Firecrawl chụp" hidden>
+        <p class="image-placeholder">Không tải được screenshot Firecrawl</p>
+      </div>
+      <div id="crawl-artifacts" class="crawl-artifacts" hidden>
+        <h3>Artifacts tải xuống</h3>
+        <div id="crawl-artifact-links" class="report-actions"></div>
+      </div>
+    </section>
+    <section class="panel detail-section">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">EXTRACTED ASSETS</p><h2>Logo và ảnh trích xuất</h2></div>
+      </div>
+      <div class="logo-comparison">
+        <figure class="logo-card">
+          <figcaption>Logo trang gốc</figcaption>
+          <img id="origin-logo" alt="Logo được trích xuất từ trang gốc" hidden>
+          <p class="image-placeholder">Không trích xuất được logo</p>
+        </figure>
+        <figure class="logo-card">
+          <figcaption>Logo candidate</figcaption>
+          <img id="candidate-logo" alt="Logo được trích xuất từ candidate" hidden>
+          <p class="image-placeholder">Không trích xuất được logo</p>
+        </figure>
+      </div>
+      <h3>Ảnh con được Firecrawl trích xuất</h3>
+      <div id="image-gallery" class="image-gallery"></div>
+    </section>
+    <section class="panel detail-section confirmation-section">
+      <div>
+        <p class="eyebrow">ANALYST FEEDBACK</p>
+        <h2>Xác nhận kết quả</h2>
+        <p id="confirmation-status" class="muted"></p>
+      </div>
+      <button id="confirm-phishing" class="button primary" type="button">Xác nhận phishing</button>
+    </section>
+    <section class="panel detail-section">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">DOMAIN ANALYSIS</p><h2>Phân tích và giải thích miền này</h2></div>
+        <a id="download-narrative" class="button secondary" href="#">Tải TXT</a>
+      </div>
+      <pre id="narrative-report" class="narrative-report">Đang phân tích miền…</pre>
+    </section>
+    <section class="panel detail-section">
+      <details>
+        <summary class="full-report-summary">Trường kỹ thuật chi tiết của miền này (JSON)</summary>
+        <pre id="full-report-data" class="full-report-data"></pre>
+      </details>
+    </section>
+    <footer>BrandGuard · Điểm rủi ro là điểm bằng chứng, không phải xác suất phishing.</footer>
+  </main>
+  <script src="/static/details.js" defer></script>
+</body>
+</html>

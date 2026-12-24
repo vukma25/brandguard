@@ -1,0 +1,80 @@
+app:
+  name: BrandGuard
+  output_dir: ./reports
+  data_dir: ./data
+  database: ./data/brandguard.db
+
+dnstwist:
+  use_full_features: true
+  use_lsh: true
+  use_phash: true
+  check_dns: true
+
+network:
+  timeout: 10
+  concurrency: 10
+  max_redirects: 5
+  retries: 2
+  allow_private_network: false
+  local_testing_mode: false
+  cache_ttl_seconds: 3600
+  dns_timeout: 5
+
+crawler:
+  provider: firecrawl
+  mode: cloud
+  base_url: http://localhost:3002
+  api_key_env: FC_API_KEY
+  api_endpoint_env: FC_ENDPOINT
+  timeout: 45
+  retries: 0
+  concurrency: 3
+  max_redirects: 5
+  max_response_size_mb: 10
+  allow_private_network: false
+  local_testing_mode: false
+  cache_ttl_seconds: 3600
+  formats:
+    - markdown
+    - html
+    - rawHtml
+    - links
+    - images
+    - screenshot
+
+similarity:
+  html:
+    use_ssdeep: true
+    use_tlsh: true
+    use_dom_cosine: true
+  text:
+    use_tfidf: true
+    use_char_ngrams: true
+  visual:
+    use_phash: true
+    use_dhash: false
+  logo:
+    use_phash: true
+    use_hsv: true
+
+risk_scoring:
+  weights:
+    html: 0.35
+    text: 0.28
+    visual: 0.27
+    logo: 0.10
+  thresholds:
+    low: 0.30
+    medium: 0.50
+    high: 0.70
+    critical: 0.85
+
+whitelist:
+  file: ./config/whitelist.yaml
+
+optimization:
+  batch_size: 25
+  cache_cleanup_ttl_seconds: 86400
+  snapshot_retention_days: 30
+  sqlite_wal: true
+  profile: false

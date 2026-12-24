@@ -1,0 +1,57 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python caches and build products
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+.tox/
+.nox/
+
+# Test code and test outputs
+tests/
+test/
+**/test/
+**/tests/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+junit*.xml
+
+# Generated scan, evaluation, and runtime data
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/snapshots/
+reports/*
+!reports/.gitkeep
+references/
+*.log
+*.tmp
+
+# IDE and local editor state
+.vscode/
+.idea/
+*.code-workspace
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Local generated modernization state
+.github/modernize/.runtime/

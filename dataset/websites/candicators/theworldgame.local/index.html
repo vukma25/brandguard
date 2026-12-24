@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - theworldgame</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #280b32;
+            color: #fff;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            padding: 32px 28px;
+            background: #391146;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+        .logo {
+            display: block;
+            width: 220px;
+            height: 75px;
+            object-fit: cover;
+            margin: 0 auto 20px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #e2d8e6;
+        }
+        input {
+            width: 100%;
+            padding: 11px 12px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.25);
+            color: #fff;
+        }
+        input:focus {
+            outline: none;
+            border-color: #db066c;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #db066c;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #b8055b;
+        }
+        .links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+        .links a {
+            color: #e2d8e6;
+            text-decoration: none;
+        }
+        .links a:hover {
+            color: #db066c;
+        }
+    </style>
+</head>
+<body>
+    <main class="login-card">
+        <img src="../twg.jpg" alt="theworldgame" class="logo">
+        <form action="#" method="post">
+            <label for="username">Email hoặc tên đăng nhập</label>
+            <input type="text" id="username" name="username" placeholder="player@theworldgame" required>
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required>
+            <button type="submit">Đăng nhập</button>
+        </form>
+        <div class="links">
+            <a href="#">Quên mật khẩu?</a>
+            <a href="#">Tạo tài khoản</a>
+        </div>
+    </main>
+</body>
+</html>

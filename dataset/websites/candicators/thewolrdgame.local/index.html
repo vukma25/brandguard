@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>theworldgame</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{min-height:100vh;background:#280b32;color:#fff;display:flex;flex-direction:column}
+.top{padding:28px}
+img{width:200px;height:70px;object-fit:cover}
+h1{margin-top:18px;font-size:40px}
+.sheet{margin-top:auto;background:#fff;color:#24131c;padding:22px;border-radius:20px 20px 0 0}
+label{display:block;font-size:13px;margin-bottom:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+input{width:100%;padding:12px;border:1px solid #eadfe4;border-radius:10px}
+button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#280b32;color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><img src="../twg.jpg" alt="theworldgame"><h1>Vào theworldgame</h1></div>
+<form class="sheet" action="#" method="post"><div class="row"><div><label>Email hoặc tên đăng nhập</label><input placeholder="player@theworldgame"></div><div><label>Mật khẩu</label><input type="password"></div></div><button>Đăng nhập</button></form>
+</body>
+</html>

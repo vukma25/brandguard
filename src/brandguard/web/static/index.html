@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>BrandGuard | Brand impersonation monitor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">B</span>
+      <span>BrandGuard <small>DOMAIN INTELLIGENCE</small></span>
+    </a>
+    <div class="connection"><span class="pulse"></span><span id="connection-status">Đang kết nối</span></div>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">BRAND PROTECTION / OVERVIEW</p>
+        <h1>Phát hiện domain<br><span>giả mạo thương hiệu.</span></h1>
+        <p class="intro">Quét biến thể, thu thập bằng chứng và ưu tiên các domain có tín hiệu rủi ro cao.</p>
+      </div>
+      <div class="hero-orbit" aria-hidden="true"><span>BG</span></div>
+    </section>
+
+    <section class="scan-card panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">NEW INVESTIGATION</p><h2>Bắt đầu quét</h2></div>
+        <span class="local-badge">LOCAL ONLY</span>
+      </div>
+      <form id="scan-form">
+        <label class="field domain-field">
+          <span>Domain thương hiệu</span>
+          <input id="domain" name="domain" type="text" placeholder="example.com" autocomplete="url" required maxlength="253">
+        </label>
+        <div class="form-row">
+          <label class="field">
+            <span>Số candidate tối đa</span>
+            <input id="max-candidates" name="max_candidates" type="number" min="1" max="1000" value="20" required>
+          </label>
+          <label class="field">
+            <span>Firecrawl</span>
+            <select id="firecrawl-mode" name="firecrawl_mode">
+              <option value="cloud">Cloud</option>
+              <option value="self-hosted">Self-hosted</option>
+            </select>
+          </label>
+          <label class="field check-field">
+            <span>Bỏ qua cache</span>
+            <input id="refresh" name="refresh" type="checkbox">
+          </label>
+        </div>
+        <div class="form-footer">
+          <p id="crawler-info">Đang đọc cấu hình crawler…</p>
+          <button id="scan-button" class="button primary" type="submit"><span>▶</span> Bắt đầu quét</button>
+        </div>
+      </form>
+      <div id="job-status" class="job-status" aria-live="polite" hidden>
+        <div class="job-progress-heading">
+          <strong id="job-stage"></strong>
+          <span id="job-phase"></span>
+        </div>
+        <progress id="job-progress" max="7" value="0" hidden></progress>
+        <p id="job-message"></p>
+        <p id="job-details" hidden></p>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <aside class="panel history-panel">
+        <div class="section-heading compact">
+          <div><p class="eyebrow">RECENT ACTIVITY</p><h2>Lịch sử quét</h2></div>
+          <button id="refresh-history" class="icon-button" type="button" aria-label="Tải lại lịch sử">↻</button>
+        </div>
+        <div id="scan-history" class="history-list"><p class="empty">Đang tải lịch sử…</p></div>
+      </aside>
+
+      <section class="panel results-panel">
+        <div id="empty-results" class="empty-state">
+          <div class="empty-icon">⌕</div>
+          <p class="eyebrow">INVESTIGATION RESULTS</p>
+          <h2>Chọn một lần quét</h2>
+          <p>Kết quả, bằng chứng và risk score sẽ hiển thị tại đây.</p>
+        </div>
+        <div id="report-view" hidden>
+          <div class="section-heading report-heading">
+            <div><p class="eyebrow">INVESTIGATION RESULTS</p><h2 id="report-title"></h2></div>
+            <div class="report-actions">
+              <span id="report-status" class="status-badge"></span>
+              <a class="button secondary" id="download-json" href="#">JSON</a>
+              <a class="button secondary" id="download-csv" href="#">CSV</a>
+              <a class="button secondary" id="download-html" href="#">HTML</a>
+            </div>
+          </div>
+          <div id="summary-cards" class="summary-grid"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Candidate</th><th>Risk</th><th>Score</th><th>Coverage</th><th>DNS / HTTP</th><th>Crawl</th><th>Evidence</th></tr></thead>
+              <tbody id="candidate-rows"></tbody>
+            </table>
+          </div>
+          <div id="report-errors"></div>
+          <p class="disclaimer">Risk score là điểm bằng chứng, không phải xác suất phishing đã hiệu chỉnh. Hãy xác minh trước khi xử lý.</p>
+        </div>
+      </section>
+    </section>
+    <footer>BrandGuard · Kết quả được lưu local trong SQLite · Không tự động kết luận website là độc hại</footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
