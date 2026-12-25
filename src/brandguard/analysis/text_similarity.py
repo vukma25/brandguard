@@ -22,7 +22,7 @@ def text_similarity(origin_text: str, candidate_text: str) -> tuple[float | None
     tfidf_score = None
     char_score = None
     try:
-        vectorizer = TfidfVectorizer(stop_words="english")
+        vectorizer = TfidfVectorizer()
         matrix = vectorizer.fit_transform([origin_text, candidate_text])
         tfidf_score = float(cosine_similarity(matrix[0], matrix[1])[0][0])
     except ValueError:
