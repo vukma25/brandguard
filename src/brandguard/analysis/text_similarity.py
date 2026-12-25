@@ -24,14 +24,14 @@ def text_similarity(origin_text: str, candidate_text: str) -> tuple[float | None
     try:
         vectorizer = TfidfVectorizer()
         matrix = vectorizer.fit_transform([origin_text, candidate_text])
-        tfidf_score = float(cosine_similarity(matrix[0], matrix[1])[0][0])
+        tfidf_score = min(1.0, float(cosine_similarity(matrix[0], matrix[1])[0][0]))
     except ValueError:
         pass
 
     try:
         vectorizer = TfidfVectorizer(analyzer="char", ngram_range=(3, 5), min_df=1)
         matrix = vectorizer.fit_transform([origin_text, candidate_text])
-        char_score = float(cosine_similarity(matrix[0], matrix[1])[0][0])
+        char_score = min(1.0, float(cosine_similarity(matrix[0], matrix[1])[0][0]))
     except ValueError:
         pass
     return tfidf_score, char_score
