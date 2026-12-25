@@ -60,7 +60,7 @@ def binary_metrics(
 
 def roc_auc(pairs: list[tuple[str, float]]) -> float | None:
     positives = [float(score) for label, score in pairs if label.lower() in ("suspicious", "malicious", "phishing", "positive")]
-    negatives = [float(score) for label, score in pairs if label.lower() in ("benign", "legitimate", "negative")]
+    negatives = [float(score) for label, score in pairs if label.lower() in ("benign", "negative")]
     if not positives or not negatives:
         return None
     wins = 0.0

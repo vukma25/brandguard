@@ -1,10 +1,12 @@
-# BrandGuard CLI
+# BrandGuard CLI – Hướng dẫn cài đặt và sử dụng
 
-Tai lieu nay mo ta cach cai dat va su dung cac lenh BrandGuard hien co.
+Tài liệu hướng dẫn cài đặt, cấu hình và sử dụng các chức năng của BrandGuard thông qua giao diện dòng lệnh và giao diện Web.
 
-## Cai dat
+## 1. Cài đặt
 
-### Windows
+### 1.1. Môi trường Windows
+
+Tạo môi trường ảo và cài đặt các thư viện cần thiết:
 
 ```powershell
 python -m venv .venv
@@ -14,41 +16,44 @@ python -m pip install -e ".[dev]"
 python -m playwright install chromium
 ```
 
-Kiem tra:
+Kiểm tra cài đặt:
 
 ```powershell
 brandguard --help
 python -m pytest
 ```
 
-### Web UI
+### 1.2. Cài đặt Web UI
+
+Cài đặt thêm các thư viện phục vụ giao diện Web:
 
 ```powershell
 python -m pip install -e ".[web]"
 ```
 
-## Cau hinh
+## 2. Cấu hình
 
-Cau hinh mac dinh la `config/config.yaml`. Co the truyen cau hinh khac:
+File cấu hình mặc định nằm tại `config/config.yaml`. Có thể chỉ định file cấu hình khác khi thực hiện lệnh:
 
 ```powershell
 brandguard scan example.com --config D:\workspace\brandguard\config\config.yaml
 ```
 
-Cau hinh quan trong:
+Các nhóm cấu hình chính:
 
-- `app.output_dir`: thu muc report.
-- `app.data_dir`: du lieu snapshot.
-- `app.database`: file SQLite.
-- `dnstwist.check_dns`: kiem tra DNS trong giai doan discovery.
-- `network.*`: timeout, concurrency, retry, cache va private network policy.
-- `crawler.mode`: `cloud` hoac `self-hosted`.
-- `similarity.*`: bat/tat cac phuong phap HTML, text, visual va logo.
-- `risk_scoring.weights`: trong so risk; tong phai bang 1.
-- `risk_scoring.thresholds`: cac nguong muc LOW, MEDIUM, HIGH va CRITICAL.
-- `optimization.*`: batch size, cache TTL va snapshot retention.
+| Nhóm | Chức năng |
+|---|---|
+| `app` | Thư mục lưu báo cáo, snapshot và database |
+| `dnstwist` | Cấu hình sinh và kiểm tra tên miền |
+| `network` | Timeout, retry, concurrency, cache và chính sách mạng |
+| `crawler` | Lựa chọn Firecrawl Cloud hoặc Self-hosted |
+| `similarity` | Bật/tắt các phương pháp phân tích HTML, Text, Visual và Logo |
+| `risk_scoring` | Trọng số và ngưỡng phân loại rủi ro |
+| `optimization` | Batch size, cache TTL và thời gian lưu snapshot |
 
-Whitelist o `config/whitelist.yaml`:
+### 2.1. Whitelist
+
+Danh sách tên miền hợp lệ được cấu hình trong `config/whitelist.yaml`:
 
 ```yaml
 domains:
@@ -56,248 +61,253 @@ domains:
   - login.example.com
 ```
 
-## Bien moi truong Firecrawl
+### 2.2. Cấu hình Firecrawl
 
-Them vao `.env` o thu muc BrandGuard:
+Tạo file `.env` tại thư mục dự án và thêm thông tin:
 
-```dotenv
+```env
 FC_API_KEY=fc-your-key
 FC_ENDPOINT=https://api.firecrawl.dev/v2/scrape
 ```
 
-Mac dinh provider la Firecrawl Cloud. Neu Cloud loi, BrandGuard thu self-hosted mot lan. De chi dung self-hosted:
+Mặc định, BrandGuard sử dụng Firecrawl Cloud. Khi dịch vụ Cloud gặp lỗi, hệ thống tự động thử chuyển sang Self-hosted một lần.
+
+Để sử dụng riêng Firecrawl Self-hosted:
 
 ```powershell
 brandguard scan example.com --firecrawl-mode self-hosted
 ```
 
-## Lenh scan
+## 3. Các lệnh CLI
 
-Quet mot thuong hieu:
+### 3.1. Quét tên miền
+
+Quét một thương hiệu:
 
 ```powershell
 brandguard scan example.com
 ```
 
-Dung config va thu muc report rieng:
+Chỉ định file cấu hình và thư mục báo cáo:
 
 ```powershell
 brandguard scan example.com --config config/config.yaml --output ./reports
 ```
 
-Xuat nhieu dinh dang:
+Xuất báo cáo nhiều định dạng:
 
 ```powershell
 brandguard scan example.com --format json,csv,html
 ```
 
-Chi xuat mot dinh dang:
+Chỉ xuất một định dạng:
 
 ```powershell
 brandguard scan example.com --format json
 ```
 
-Gioi han candidate sau khi da sinh, deduplicate va whitelist:
+Giới hạn số lượng tên miền cần kiểm tra:
 
 ```powershell
 brandguard scan example.com --max-candidates 20
 ```
 
-Bo qua cache:
+Bỏ qua cache và thực hiện kiểm tra lại:
 
 ```powershell
 brandguard scan example.com --refresh
 ```
 
-Tiep tuc scan running gan nhat cua cung domain:
+Tiếp tục phiên quét đang chạy gần nhất của cùng tên miền:
 
 ```powershell
 brandguard scan example.com --resume
 ```
 
-Chon crawler va Firecrawl mode:
+Lựa chọn crawler và chế độ Firecrawl:
 
 ```powershell
 brandguard scan example.com --crawler firecrawl --firecrawl-mode cloud
 brandguard scan example.com --crawler firecrawl --firecrawl-mode self-hosted
 ```
 
-Tuy chinh batch va profile:
+Điều chỉnh kích thước xử lý và bật theo dõi hiệu năng:
 
 ```powershell
 brandguard scan example.com --batch-size 25 --profile
 ```
 
-## Lenh inspect
+### 3.2. Kiểm tra kết quả quét
 
-Xem scan moi nhat cua mot domain:
+Xem thông tin phiên quét mới nhất của một tên miền:
 
 ```powershell
 brandguard inspect example.com
 ```
 
-Dung config khac:
+Sử dụng file cấu hình riêng:
 
 ```powershell
 brandguard inspect example.com --config config/config.yaml
 ```
 
-Lenh hien status, so candidates, so similarity rows, so risk rows va database dang dung.
+Lệnh hiển thị trạng thái phiên quét, số lượng tên miền được phát hiện, kết quả phân tích tương đồng, đánh giá rủi ro và database đang sử dụng.
 
-## Lenh config
+### 3.3. Kiểm tra cấu hình
 
-Validate file cau hinh:
+Kiểm tra tính hợp lệ của file cấu hình:
 
 ```powershell
 brandguard config validate --path config/config.yaml
 ```
 
-Nếu file hợp lệ, CLI trả thông báo `Valid configuration`. Nếu file thiếu, sai kiểu hoặc sai khoảng giá trị, CLI trả lỗi và thoát mã 1.
+Nếu cấu hình hợp lệ, CLI trả về thông báo `Valid configuration`. Nếu phát hiện lỗi, hệ thống hiển thị thông tin lỗi và kết thúc với mã thoát 1.
 
-## Lenh evaluate
+### 3.4. Đánh giá thực nghiệm
 
-Danh gia dataset YAML hoac manifest:
+Chạy đánh giá trên bộ dữ liệu website offline:
 
 ```powershell
-brandguard evaluate --dataset ./dataset/manifests/local.yaml --threshold 0.5
+brandguard evaluate --dataset ./dataset/websites/candicators --threshold 0.5
 ```
 
-Danh gia website corpus offline:
+Chỉ định thư mục lưu kết quả:
 
 ```powershell
 brandguard evaluate --dataset ./dataset/websites/candicators --output ./reports --threshold 0.5
 ```
 
-Corpus mode khong dung DNS, Firecrawl hay HTTP public. HTML/Javascript va screenshot duoc xu ly local bang Playwright.
+Trong chế độ này, BrandGuard sử dụng Playwright để render HTML, JavaScript và chụp ảnh website trực tiếp trên máy cục bộ. Quá trình đánh giá không thực hiện truy vấn DNS, Firecrawl hoặc HTTP ra mạng bên ngoài.
 
-Tao fixture local:
+### 3.5. Xóa phiên quét
 
-```powershell
-python scripts/setup_local_dataset.py
-```
-
-## Lenh delete-scan
-
-Xoa mot scan theo scan ID:
+Xóa dữ liệu của một phiên quét theo ID:
 
 ```powershell
 brandguard delete-scan 12 --config config/config.yaml --yes
 ```
 
-Lenh nay xoa cac database rows lien quan, snapshots va generated reports cua scan.
+Lệnh này xóa các bản ghi database, snapshot và báo cáo được tạo từ phiên quét tương ứng.
 
-Khong dung `--yes` de duoc xac nhan:
+Nếu không sử dụng `--yes`, CLI sẽ yêu cầu xác nhận trước khi xóa:
 
 ```powershell
 brandguard delete-scan 12
 ```
 
-Neu scan dang co status `running`, CLI mac dinh tu choi xoa:
+Đối với phiên quét đang có trạng thái `running`, hệ thống mặc định từ chối thao tác xóa. Có thể sử dụng:
 
 ```powershell
 brandguard delete-scan 12 --force-running --yes
 ```
 
-Chi dung `--force-running` sau khi da chac chan process scan da dung.
+Chỉ sử dụng `--force-running` sau khi đã đảm bảo tiến trình quét tương ứng được dừng hoàn toàn.
 
-## Lenh web
+### 3.6. Khởi chạy Web UI
 
-Mac dinh port 8000:
+Khởi chạy với cổng mặc định:
 
 ```powershell
 brandguard web --config config/config.yaml
 ```
 
-Doi port:
+Thay đổi cổng:
 
 ```powershell
 brandguard web --config config/config.yaml --port 8080
 ```
 
-Mo:
+Sau khi khởi chạy, truy cập:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-Web UI chi bind vao `127.0.0.1`. Khong nen expose ra LAN hay Internet neu khong bo sung authentication va network control.
+Web UI mặc định chỉ hoạt động trên `127.0.0.1`. Không nên mở truy cập từ mạng LAN hoặc Internet khi chưa bổ sung cơ chế xác thực và kiểm soát mạng phù hợp.
 
-## Local testing voi Docker Compose
+## 4. Kiểm thử dữ liệu cục bộ
 
-Khoi chay hai website local:
+BrandGuard hỗ trợ khởi chạy các website mẫu bằng Docker Compose:
 
 ```powershell
 docker compose up -d
 docker compose ps
 ```
 
-Mac dinh:
+Các địa chỉ mặc định:
 
-- Origin: `http://localhost:8081`
-- Candidate: `http://localhost:8082`
+| Thành phần | Địa chỉ |
+|---|---|
+| Website gốc | http://localhost:8081 |
+| Website giả lập | http://localhost:8082 |
 
-Dung cho local dataset va khong mo rong private-network rule cho Internet scan.
-
-Chay Nginx tra ve:
+Kiểm tra khả năng phản hồi:
 
 ```powershell
 Invoke-RestMethod http://localhost:8081/
 Invoke-RestMethod http://localhost:8082/
 ```
 
-Dung lenh:
+Dừng các container:
 
 ```powershell
 docker compose down
 ```
 
-## Demo flow nhanh
+Các website này phục vụ kiểm thử trên môi trường cục bộ. Không sử dụng cấu hình cho phép truy cập mạng nội bộ rộng hơn khi thực hiện quét Internet thực tế.
 
-1. Cai dat va browser:
+## 5. Quy trình chạy nhanh
+
+Thực hiện lần lượt các bước sau để khởi chạy BrandGuard:
+
+**Bước 1. Cài đặt môi trường**
 
 ```powershell
 python -m pip install -e ".[dev]"
 python -m playwright install chromium
 ```
 
-2. Validate config:
+**Bước 2. Kiểm tra cấu hình**
 
 ```powershell
 brandguard config validate --path config/config.yaml
 ```
 
-3. Chay quet:
+**Bước 3. Quét tên miền**
 
 ```powershell
 brandguard scan example.com --max-candidates 20 --format json,csv,html
 ```
 
-4. Kiem tra ket qua moi nhat:
+**Bước 4. Kiểm tra kết quả**
 
 ```powershell
 brandguard inspect example.com
 ```
 
-5. Mo Web UI:
+**Bước 5. Khởi chạy giao diện Web**
 
 ```powershell
 brandguard web --config config/config.yaml
 ```
 
-## Bao cao va du lieu dau ra
+Truy cập `http://127.0.0.1:8000` để theo dõi và quản lý các phiên quét.
 
-Sau scan, cac file report thuong duoc luu trong `reports/`:
+## 6. Dữ liệu đầu ra
 
-- `brandguard_scan_<id>.json`
-- `brandguard_scan_<id>.csv`
-- `brandguard_scan_<id>.html`
+Sau khi hoàn thành quá trình quét, BrandGuard lưu các báo cáo trong thư mục `reports/`:
 
-Database va snapshot:
+| Tệp | Nội dung |
+|---|---|
+| `brandguard_scan_<id>.json` | Báo cáo chi tiết và bằng chứng phân tích |
+| `brandguard_scan_<id>.csv` | Kết quả dạng bảng |
+| `brandguard_scan_<id>.html` | Báo cáo trực quan |
 
-- `data/brandguard.db`
-- `data/snapshots/<scan-id>/`
-- `references/<brand-domain>/scan_<scan-id>/`
+Các dữ liệu khác được lưu tại:
 
-Evaluation report:
-
-- `reports/brandguard_evaluation.json`
+| Đường dẫn | Nội dung |
+|---|---|
+| `data/brandguard.db` | Cơ sở dữ liệu SQLite |
+| `data/snapshots/<scan-id>/` | Snapshot của các tên miền được quét |
+| `references/<brand-domain>/scan_<scan-id>/` | Dữ liệu tham chiếu của website gốc |
+| `reports/brandguard_evaluation.json` | Kết quả đánh giá thực nghiệm |

@@ -48,6 +48,13 @@ class WebsiteCorpusEvaluator:
         origin_domain = items[0].origin_domain
         if any(item.origin_domain != origin_domain for item in items):
             raise ValueError("A website corpus must use one legitimate origin domain")
+        items = [
+            item
+            for item in items
+            if _canonical_domain(item.domain) != _canonical_domain(origin_domain)
+        ]
+        if not items:
+            raise ValueError("Website corpus contains no candidate samples")
         dnstwist_domains = {
             _canonical_domain(str(item.metadata.get("dnstwist_domain") or origin_domain))
             for item in items

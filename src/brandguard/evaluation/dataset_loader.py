@@ -104,6 +104,8 @@ class DatasetLoader:
                 raise ValueError(f"Website sample {index} must be a mapping")
             source_domain = str(sample.get("domain") or "")
             domain = normalize_domain(source_domain)
+            if domain == origin_domain:
+                continue
             site_dir = (candidate_root / source_domain).resolve()
             try:
                 site_dir.relative_to(resolved_root)

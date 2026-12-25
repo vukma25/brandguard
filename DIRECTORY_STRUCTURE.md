@@ -40,10 +40,6 @@ brandguard/
 |
 |-- dataset/
 |   |-- domain.txt
-|   |-- manifests/
-|   |   |-- README.md
-|   |   |-- example.yaml
-|   |   `-- local.yaml
 |   `-- websites/
 |       |-- twg.jpg
 |       |-- origin/

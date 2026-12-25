@@ -6,8 +6,7 @@
   "task": "content-impersonation",
   "note": "Nhãn expected_alert là giả mạo giao diện/nội dung theworldgame, không phải nhãn typosquat DNS. Mọi tên miền dnstwist đều là lookalike; âm tính và hard-negative cố ý nằm trên tên miền đó để đo báo động giả. Form không gửi dữ liệu đi máy chủ ngoài.",
   "counts": {
-    "total": 54,
-    "legitimate": 1,
+    "total": 53,
     "P1": 10,
     "P2": 10,
     "P3": 10,

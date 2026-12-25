@@ -1,182 +1,87 @@
-# BrandGuard - Archive Tong Ket
+# BrandGuard – Tổng kết dự án
 
-## 1. Muc dich du an
+## 1. Mục tiêu dự án
 
-BrandGuard la cong cu Python danh gia rui ro gia mao thuong hieu. No phat hien cac ten mien tuong tu mot thuong hieu, thu thap chung cu tu DNS/HTTP/crawl, so sanh noi dung va hinh anh, sau do tong hop thanh risk assessment va xuat bao cao.
+**BrandGuard** hỗ trợ phát hiện và đánh giá nguy cơ giả mạo thương hiệu trên Internet. Hệ thống tự động tạo các biến thể tên miền, kiểm tra hạ tầng mạng, thu thập dữ liệu website và phân tích mức độ tương đồng về nội dung, cấu trúc HTML và giao diện.
 
-Ket qua cua BrandGuard la diem rui ro va bang chung ho tro phan tich, khong phai ket luan tu dong rang mot website chac chan la phishing.
+Kết quả được tổng hợp thành điểm rủi ro kèm các bằng chứng cụ thể, giúp người phân tích nhanh chóng xác định và điều tra những tên miền đáng ngờ. BrandGuard đóng vai trò hỗ trợ ra quyết định, không tự động kết luận một website là phishing.
 
-## 2. Nhung gi da xay dung
+## 2. Các chức năng đã hoàn thiện
 
-### 2.1. Phat hien ten mien
+### 2.1. Phát hiện tên miền giả mạo
+- Tích hợp dnstwist để tự động tạo các biến thể tên miền có khả năng giả mạo thương hiệu.
+- Chuẩn hóa, loại bỏ tên miền trùng lặp và hỗ trợ danh sách whitelist.
+- Giới hạn số lượng tên miền cần kiểm tra và tiếp tục các phiên quét bị gián đoạn.
+- Hỗ trợ chạy lại phiên quét và bỏ qua dữ liệu cache.
 
-- Tich hop `dnstwist[full]` de sinh cac bien the ten mien.
-- Bo dem suffix khong hop le, chuan hoa domain va loai bo trung lap.
-- Ho tro whitelist domain va subdomain.
-- Ho tro gioi han so candidate bang `--max-candidates`.
-- Ho tro tiep tuc scan dang dung bang `--resume`.
-- Ho tro bo qua cache bang `--refresh`.
+### 2.2. Kiểm tra hạ tầng mạng
+- Kiểm tra các bản ghi DNS và khả năng phản hồi HTTP/HTTPS.
+- Theo dõi chuỗi chuyển hướng và kiểm soát thời gian chờ.
+- Hỗ trợ xử lý nhiều tên miền đồng thời.
+- Chặn truy cập đến các địa chỉ IP nội bộ nhằm hạn chế rủi ro bảo mật.
+- Lưu cache kết quả để giảm thời gian xử lý.
 
-### 2.2. Network pre-check
+### 2.3. Thu thập dữ liệu website
+- Kiểm tra website thương hiệu trước khi bắt đầu quét.
+- Tích hợp Firecrawl Cloud và Firecrawl Self-hosted.
+- Tự động chuyển sang Firecrawl Self-hosted khi dịch vụ Cloud gặp lỗi.
+- Thu thập nội dung HTML, Markdown, liên kết, hình ảnh và ảnh chụp website.
+- Sử dụng Playwright để render và chụp ảnh giao diện.
+- Lưu trữ riêng dữ liệu website gốc và từng tên miền được kiểm tra.
 
-- Truy van DNS cho A, AAAA, CNAME, NS va MX.
-- Kiem tra kha nang truy cap HTTP/HTTPS voi timeout, retry, redirect va concurrency.
-- Chan private/loopback address mac dinh.
-- Co che ho tro local testing khi quet moi truong cho phep.
-- Cache ket qua network theo TTL de giam thoi gian va tai.
+### 2.4. Phân tích độ tương đồng
+- Phân tích cấu trúc HTML bằng ssdeep, TLSH và cosine similarity.
+- Phân tích nội dung văn bản bằng TF-IDF và character n-grams.
+- So sánh giao diện website bằng perceptual hash.
+- Nhận diện và đối chiếu logo bằng pHash và phân tích màu HSV.
+- Ghi nhận các đặc trưng bị thiếu và tỷ lệ dữ liệu thu thập được để đảm bảo tính minh bạch của kết quả.
 
-### 2.3. Crawler va thu thap chuong cu
+### 2.5. Đánh giá và phân loại rủi ro
+- Tổng hợp kết quả từ các nhóm đặc trưng HTML, Text, Visual và Logo.
+- Sử dụng bộ trọng số có thể tùy chỉnh.
+- Tự động điều chỉnh trọng số khi một số đặc trưng không có dữ liệu.
+- Phân loại tên miền thành bốn mức LOW, MEDIUM, HIGH và CRITICAL.
+- Hỗ trợ trạng thái UNKNOWN khi không đủ dữ liệu đánh giá.
+- Cung cấp lý do và bằng chứng cho từng kết quả phân loại.
 
-- Tich hop Firecrawl Cloud va Firecrawl self-hosted.
-- Cloud la provider mac dinh.
-- Tu dong fallback sang self-hosted mot lan khi Cloud loi; neu cung loi thi ghi candidate error va bo qua crawl.
-- Thu thap Markdown, HTML, raw HTML, links, images va screenshot trong mot request Firecrawl.
-- Dung Playwright Chromium de chup screenshot cuc bo va ho tro visual comparison.
-- Kiem tra trang goc truoc khi discovery; dung lai neu khong thu duoc du lieu co ich.
-- Luu reference cua trang goc va snapshot theo tung scan.
-- Nguon crawl direct HTTP khong duoc dung khi ca hai provider Firecrawl loi.
+### 2.6. Lưu trữ và quản lý dữ liệu
+- Sử dụng SQLite để quản lý dữ liệu tập trung.
+- Lưu lịch sử các phiên quét, kết quả kiểm tra mạng, dữ liệu website và điểm rủi ro.
+- Quản lý snapshot riêng cho từng tên miền và phiên quét.
+- Hỗ trợ cache dữ liệu, dọn dẹp kết quả hết hạn và xóa dữ liệu theo phiên quét.
 
-### 2.4. Phan tich similarity
+### 2.7. Xuất báo cáo
+- Hỗ trợ xuất báo cáo JSON, CSV và HTML.
+- Cung cấp bảng xếp hạng tên miền theo mức độ rủi ro.
+- Hiển thị các chỉ số phân tích và bằng chứng kỹ thuật.
+- Tích hợp ảnh chụp website và kết quả đối chiếu logo.
+- Tạo báo cáo tổng hợp giúp người phân tích dễ dàng theo dõi và đánh giá kết quả.
 
-- HTML: ssdeep, TLSH va DOM cosine.
-- Text: TF-IDF va char n-grams.
-- Visual: perceptual hash va co the bat dhash theo cau hinh.
-- Logo: phash va HSV; uu tien anh logo/brand va bo qua anh chung chung.
-- Dac trung thieu duoc danh dau rieng; khong thay the gia tri thieu bang so 0.
-- Coverage va danh sach feature co san/thieu duoc luu vao ket qua.
+### 2.8. Giao diện Web
+- Xây dựng giao diện quản lý bằng FastAPI và Uvicorn.
+- Cho phép khởi tạo và theo dõi tiến trình quét trực tiếp.
+- Hiển thị lịch sử quét và danh sách tên miền được phát hiện.
+- Hỗ trợ lọc tên miền theo mức độ rủi ro.
+- Cung cấp trang chi tiết với ảnh chụp website và các chỉ số phân tích.
+- Cho phép tải báo cáo JSON, CSV và HTML.
+- Hỗ trợ người phân tích xác nhận và gán nhãn các tên miền nghi ngờ là phishing.
 
-### 2.5. Risk scoring
+### 2.9. Đánh giá thực nghiệm
+- Xây dựng bộ dữ liệu website phục vụ kiểm thử.
+- Hỗ trợ đánh giá trên dữ liệu offline bằng Playwright mà không cần truy cập mạng bên ngoài.
+- Tính toán các chỉ số đánh giá và so sánh hiệu quả giữa các thành phần.
+- Thực hiện thử nghiệm loại bỏ từng thành phần để đánh giá mức độ đóng góp của từng nhóm đặc trưng.
+- Đo lường thời gian thực thi và mức độ bao phủ của quá trình sinh tên miền.
 
-- Tron cac feature kha dung bang trong so cau hinh.
-- Renormalize trong so sau khi loai bo feature thieu.
-- Mac dinh:
-  - HTML: 35%
-  - Text: 28%
-  - Visual: 27%
-  - Logo: 10%
-- Muc rui ro:
-  - LOW: duoi 0.30
-  - MEDIUM: tu 0.30 den duoi 0.50
-  - HIGH: tu 0.50 den duoi 0.70
-  - CRITICAL: tu 0.70
-  - UNKNOWN: khong co feature hop le hoac du lieu khong du de danh gia.
-- Khong co redirect ve ten mien thuong hieu thi khong crawl va khong so sanh candidate; ket qua UNKNOWN va ly do duoc ghi lai.
+### 2.10. Quản lý vận hành
+- Kiểm tra cấu hình trước khi thực thi.
+- Hỗ trợ điều chỉnh số lượng tác vụ xử lý đồng thời và kích thước lô dữ liệu.
+- Theo dõi hiệu năng và mức sử dụng tài nguyên.
+- Hỗ trợ tiếp tục phiên quét, dọn dẹp dữ liệu và quản lý dung lượng lưu trữ.
+- Bảo vệ các phiên quét đang hoạt động khi thực hiện thao tác xóa dữ liệu.
 
-### 2.6. Luu tru
+## 3. Kết quả đạt được
 
-SQLite la kho du lieu chinh voi WAL, foreign key va busy timeout.
+BrandGuard đã hoàn thiện hệ thống phát hiện và đánh giá nguy cơ giả mạo thương hiệu với quy trình xử lý xuyên suốt từ sinh tên miền, kiểm tra hạ tầng, thu thập dữ liệu đến phân tích và tổng hợp kết quả.
 
-Bang du lieu:
-
-- `scans`
-- `domains`
-- `network_checks`
-- `network_cache`
-- `crawl_results`
-- `similarity_results`
-- `risk_assessments`
-- `dataset_labels`
-- `processing_errors`
-
-Du lieu bo sung duoc luu tai:
-
-- `data/brandguard.db`
-- `data/snapshots/<scan-id>/<domain>/`
-- `references/<brand-domain>/scan_<scan-id>/`
-
-### 2.7. Bao cao
-
-- Bao cao JSON day du: scan overview, candidate, evidence va limitations.
-- Bao cao CSV mot dong cho moi candidate.
-- Bao cao HTML co summary, bang candidate, narrative report, screenshots va du lieu JSON mo rong.
-- Evaluation report duoc ghi tai `reports/brandguard_evaluation.json`.
-
-### 2.8. Web UI
-
-- FastAPI/Uvicorn dashboard chi bind localhost.
-- Khoi chay scan, theo doi tien trinh theo tung phase va provider fallback.
-- Xem lich su scan, candidate risk va evidence.
-- Xem trang chi tiet tung candidate voi screenshot, logo va nhip nhan.
-- Tai CSV, JSON va HTML.
-- Cho phep analyst xac nhan nhan phishing cho tung candidate.
-- Web UI su dung cung cac CLI, SQLite va pipeline phan tich, khong co nhánh xu ly rieng.
-
-### 2.9. Evaluation va dataset
-
-- Ho tro dataset YAML danh sach item.
-- Ho tro website corpus offline voi `manifest.json`.
-- Corpus local render HTML/JavaScript va screenshot bang Playwright.
-- Khong goi DNS, Firecrawl hay HTTP cong khai trong offline corpus mode.
-- Tinh baseline, ablation, dnstwist generation metrics va end-to-end metrics.
-- Script `scripts/setup_local_dataset.py` tao fixture local de thu nghiem.
-
-### 2.10. Operational va cleanup
-
-- Validate cau hinh Pydantic.
-- Cleanup network cache theo TTL.
-- Prune snapshot theo snapshot retention.
-- Xoa chinh xac mot scan: database rows, snapshots va generated reports.
-- Bao ve scan dang o trang thai `running`; can dung process va dung `--force-running` khi chac chan.
-- Batch size va profiling de kiem soat bo nho va thoi gian.
-
-## 3. Cau truc nguon
-
-- `src/brandguard/main.py`: Python module entry point.
-- `src/brandguard/cli/commands.py`: cac lenh Typer.
-- `src/brandguard/core/`: cau hinh, schema va optimization.
-- `src/brandguard/discovery/`: domain normalize, dnstwist, deduplicate va whitelist.
-- `src/brandguard/network/`: DNS, HTTP va network policy.
-- `src/brandguard/crawler/`: Firecrawl va crawl orchestration.
-- `src/brandguard/analysis/`: HTML, text, visual va logo similarity.
-- `src/brandguard/scoring/`: risk aggregation.
-- `src/brandguard/storage/`: SQLAlchemy models, database va scan cleanup.
-- `src/brandguard/reports/`: JSON, CSV, HTML va narrative reports.
-- `src/brandguard/evaluation/`: dataset loader, evaluator va website corpus.
-- `src/brandguard/web/`: FastAPI API va giao dien dashboard.
-
-## 4. Dependency va packaging
-
-- Python >= 3.11.
-- Entry point: `brandguard = brandguard.main:app`.
-- Package phat hanh qua editable install.
-- Dependency chinh: Typer, Rich, Pydantic, dnstwist, dnspython, HTTPX, SQLAlchemy, Firecrawl client voi Playwright, BeautifulSoup, scikit-learn, OpenCV, Pillow va ImageHash.
-- Web extra: FastAPI va Uvicorn.
-- Dev extra: pytest va pytest-cov.
-
-## 5. Kiem thu
-
-Workspace co cac nhom unit test cho:
-
-- domain normalization;
-- config;
-- dnstwist adapter;
-- network/DNS/HTTP;
-- origin preflight;
-- crawl;
-- HTML/text/visual/logo analysis;
-- risk scoring;
-- reports;
-- optimization;
-- dataset/evaluation;
-- website corpus;
-- scan cleanup;
-- web app.
-
-## 6. Giao dien va cau hinh
-
-- Cau hinh mac dinh: `config/config.yaml`.
-- Whitelist: `config/whitelist.yaml`.
-- Local test: `docker-compose.yml` chay Nginx cho origin va candidate tren port 8081/8082.
-- Biến moi truong:
-  - `FC_API_KEY`: Firecrawl Cloud API key.
-  - `FC_ENDPOINT`: Firecrawl Cloud endpoint/base URL.
-- `.env` chi duoc load cuc bo, khong nen commit secret.
-
-## 7. Gioi han
-
-- Score khong phai xác suat phishing da hieu chinh.
-- Ket qua may moc can analyst review.
-- Don vi crawl phu thuoc vao Firecrawl va Playwright.
-- Local/private network bi chan mac dinh; chi cho phep khi pham vi kiem thu hop le.
-- Web UI chi danh cho localhost va khong phai dich vu multi-user san xuat.
-- Mot so tinh nang hoac format cua Firecrawl self-hosted co the khac Cloud.
+Hệ thống cung cấp cả giao diện dòng lệnh và giao diện Web, hỗ trợ lưu trữ lịch sử, xuất báo cáo và đánh giá thực nghiệm trên bộ dữ liệu kiểm thử. Các kết quả được trình bày kèm bằng chứng cụ thể, giúp người phân tích có cơ sở để xác minh và đưa ra nhận định về những tên miền có nguy cơ giả mạo thương hiệu.

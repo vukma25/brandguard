@@ -67,7 +67,7 @@ risk_scoring:
     low: 0.30
     medium: 0.50
     high: 0.70
-    critical: 0.85
+    # critical > 0.7
 
 whitelist:
   file: ./config/whitelist.yaml
